@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Petit Soleil — mundo abierto en la costa</title>
+<meta name="description" content="Petit Soleil es un mundo abierto en una ciudad costera: dos personajes, coches, tuning, un perro, trabajos por el teléfono y ciclo de día y noche de 48 minutos. Hecho por SoyHckrcitoo.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+  :root{
+    --paper:#faf6ef; --ink:#17130e; --sun:#e86a17; --sea:#14532d;
+    --line:#ddd2bf; --muted:#6b5f4c;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+    font-size:17px;line-height:1.55}
+  a{color:inherit}
+  .wrap{max-width:1020px;margin:0 auto;padding:0 22px}
+  header{position:sticky;top:0;background:var(--paper);border-bottom:1px solid var(--line);z-index:5}
+  nav{display:flex;align-items:center;gap:26px;height:58px}
+  nav .brand{font-weight:800;letter-spacing:.04em;text-decoration:none}
+  nav .brand span{color:var(--sun)}
+  nav a.link{text-decoration:none;color:var(--muted);font-size:15px}
+  nav a.link:hover{color:var(--ink)}
+  nav .spacer{flex:1}
+  .btn{display:inline-block;background:var(--ink);color:var(--paper);text-decoration:none;
+    padding:11px 20px;border-radius:8px;font-weight:700;font-size:15px;
+    transition:transform .15s ease,background .15s ease}
+  .btn:hover{background:var(--sun);transform:translateY(-1px)}
+  .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+  .btn.ghost:hover{background:var(--ink);color:var(--paper)}
+
+  .hero{padding:84px 0 64px;border-bottom:1px solid var(--line);overflow:hidden}
+  .kicker{color:var(--sun);font-weight:800;letter-spacing:.18em;font-size:13px;text-transform:uppercase;margin:0 0 14px}
+  h1{font-size:clamp(52px,10vw,104px);line-height:.95;margin:0;letter-spacing:-.01em;
+    font-family:"Arial Narrow","Segoe UI",system-ui,sans-serif;font-weight:900;text-transform:uppercase}
+  h1 .o{color:var(--sun)}
+  .sun-row{display:flex;align-items:flex-end;gap:28px;flex-wrap:wrap}
+  .sun{width:92px;height:92px;border-radius:50%;background:var(--sun);flex:none;
+    animation:rise 1.1s cubic-bezier(.2,.8,.25,1) both}
+  @keyframes rise{from{transform:translateY(46px);opacity:0}to{transform:translateY(0);opacity:1}}
+  .lede{font-size:20px;max-width:640px;margin:26px 0 30px}
+  .hero .actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .note{color:var(--muted);font-size:14.5px;margin-top:14px;max-width:640px}
+  .facts{display:flex;gap:0;flex-wrap:wrap;margin-top:48px;border-top:1px solid var(--line)}
+  .fact{padding:16px 26px 4px 0;margin-right:26px}
+  .fact b{display:block;font-size:26px}
+  .fact span{color:var(--muted);font-size:14px}
+
+  section{padding:64px 0;border-bottom:1px solid var(--line)}
+  h2{font-size:34px;margin:0 0 8px;letter-spacing:-.01em}
+  .sub{color:var(--muted);margin:0 0 34px;max-width:640px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;
+    background:var(--line);border:1px solid var(--line)}
+  .cell{background:var(--paper);padding:24px}
+  .cell h3{margin:0 0 8px;font-size:18px}
+  .cell p{margin:0;color:var(--muted);font-size:15.5px}
+  .cell .num{color:var(--sun);font-weight:800;font-size:13px;letter-spacing:.14em}
+
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:0}
+  .tab{border:1.5px solid var(--ink);background:transparent;border-radius:999px;
+    padding:8px 18px;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+  .tab[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+  .panel{border:1px solid var(--line);margin-top:18px;padding:8px 24px}
+  table{width:100%;border-collapse:collapse;font-size:15.5px}
+  td{padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  td.k{font-weight:700;white-space:nowrap;width:42%}
+  kbd{background:var(--ink);color:var(--paper);border-radius:5px;padding:1px 7px;
+    font-family:inherit;font-size:13.5px;font-weight:700}
+
+  .presets{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+  .preset{border:1.5px solid var(--ink);border-radius:12px;padding:22px;background:#fffdf8}
+  .preset h3{margin:0 0 4px}
+  .preset .res{color:var(--sun);font-weight:800}
+  .preset p{color:var(--muted);font-size:15px;margin:10px 0 16px}
+  .preset a{font-weight:700}
+
+  .dl{display:flex;gap:34px;flex-wrap:wrap;align-items:flex-start}
+  .dl .col{flex:1;min-width:260px}
+  ul.plain{list-style:none;padding:0;margin:0}
+  ul.plain li{padding:9px 0;border-bottom:1px solid var(--line)}
+  ul.plain li:last-child{border-bottom:none}
+  footer{padding:38px 0 54px;color:var(--muted);font-size:15px}
+  footer .wrap{display:flex;gap:22px;flex-wrap:wrap;align-items:center}
+  footer a{font-weight:700;color:var(--ink);text-decoration:none}
+  footer a:hover{color:var(--sun)}
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    .sun{animation:none}.reveal{opacity:1;transform:none;transition:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="#">PETIT <span>SOLEIL</span></a>
+      <a class="link" href="#ciudad">La ciudad</a>
+      <a class="link" href="#controles">Controles</a>
+      <a class="link" href="#optimizacion">Optimización</a>
+      <div class="spacer"></div>
+      <a class="btn" href="#descargar">Descargar</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <p class="kicker">Mundo abierto · Windows</p>
+      <div class="sun-row">
+        <h1>Petit<br>S<span class="o">o</span>leil</h1>
+        <div class="sun" aria-hidden="true"></div>
+      </div>
+      <p class="lede">Una ciudad costera para perderte: empiezas en la playa,
+        el segundo personaje te espera en el centro, y puedes cambiar entre
+        los dos cuando quieras. Coches, tuning, un perro, trabajos por el
+        teléfono y la policía pisándote los talones.</p>
+      <div class="actions">
+        <a class="btn" href="#descargar">Descargar el juego</a>
+        <a class="btn ghost" href="https://github.com/SoyHckrcitoo/Petit-Solei">Ver en GitHub</a>
+      </div>
+      <p class="note">La build completa se está preparando para publicarla en
+        Releases. En GitHub ya están el lanzador, el manual, los presets
+        gráficos y esta web.</p>
+      <div class="facts">
+        <div class="fact"><b>2</b><span>personajes jugables</span></div>
+        <div class="fact"><b>48 min</b><span>día y noche completos</span></div>
+        <div class="fact"><b>1 perro</b><span>que viene cuando lo llamas</span></div>
+        <div class="fact"><b>DX12</b><span>Windows 10/11, 64 bits</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="ciudad">
+    <div class="wrap reveal">
+      <h2>La ciudad</h2>
+      <p class="sub">Todo lo que puedes hacer sin salir de Petit Soleil.</p>
+      <div class="grid">
+        <div class="cell"><span class="num">01</span><h3>Dos vidas</h3>
+          <p>Mantén Alt y cambia de personaje: la cámara sube sobre la ciudad
+          y baja hasta el otro. Cada uno se queda donde lo dejaste, también
+          dentro de un coche.</p></div>
+        <div class="cell"><span class="num">02</span><h3>Coches y tuning</h3>
+          <p>Entra en cualquier coche, conduce hasta el taller y para en la
+          plataforma para comprar pintura, ruedas y neón.</p></div>
+        <div class="cell"><span class="num">03</span><h3>El teléfono</h3>
+          <p>Mensajes, cámara y fotos, llamadas, red social, trabajos, tu
+          dinero y el tiempo que hace. Todo con la flecha arriba.</p></div>
+        <div class="cell"><span class="num">04</span><h3>Estrellas</h3>
+          <p>Los delitos suman estrellas de búsqueda, una a una. La policía
+          viene a por ti y se rinde si te pierden de vista.</p></div>
+        <div class="cell"><span class="num">05</span><h3>Trabajos y atracos</h3>
+          <p>Los trabajos llegan por el teléfono. Las tiendas y gasolineras
+          se pueden atracar, si te atreves con las estrellas.</p></div>
+        <div class="cell"><span class="num">06</span><h3>Día y noche</h3>
+          <p>Un ciclo entero dura 48 minutos. Con F7 saltas entre día, noche
+          y amanecer cuando quieras.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="controles">
+    <div class="wrap reveal">
+      <h2>Controles</h2>
+      <p class="sub">Teclado y ratón, o mando. Las teclas se pueden cambiar
+        en los ajustes del juego.</p>
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" aria-selected="true" data-panel="pie">A pie</button>
+        <button class="tab" role="tab" aria-selected="false" data-panel="coche">En coche</button>
+        <button class="tab" role="tab" aria-selected="false" data-panel="mando">Mando</button>
+      </div>
+      <div class="panel" id="panel-pie">
+        <table>
+          <tr><td class="k"><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> + ratón</td><td>Moverse y mirar</td></tr>
+          <tr><td class="k"><kbd>Shift</kbd> / <kbd>Espacio</kbd></td><td>Correr / saltar</td></tr>
+          <tr><td class="k">Botón derecho / izquierdo</td><td>Apuntar / disparar, golpear o lanzar la granada</td></tr>
+          <tr><td class="k"><kbd>R</kbd></td><td>Recargar</td></tr>
+          <tr><td class="k"><kbd>Tab</kbd> (mantener)</td><td>Rueda de armas</td></tr>
+          <tr><td class="k"><kbd>1</kbd>–<kbd>9</kbd> / rueda</td><td>Cambiar de arma</td></tr>
+          <tr><td class="k"><kbd>Alt</kbd> (mantener)</td><td>Rueda de personajes</td></tr>
+          <tr><td class="k"><kbd>E</kbd></td><td>Entrar en el coche más cercano</td></tr>
+          <tr><td class="k"><kbd>G</kbd></td><td>Llamar al perro / que se quede</td></tr>
+          <tr><td class="k"><kbd>↑</kbd></td><td>Teléfono</td></tr>
+          <tr><td class="k"><kbd>Esc</kbd> o <kbd>M</kbd></td><td>Pausa en el mapa</td></tr>
+        </table>
+      </div>
+      <div class="panel" id="panel-coche" hidden>
+        <table>
+          <tr><td class="k"><kbd>W</kbd> / <kbd>S</kbd></td><td>Acelerar / frenar y marcha atrás</td></tr>
+          <tr><td class="k"><kbd>A</kbd> / <kbd>D</kbd></td><td>Girar</td></tr>
+          <tr><td class="k"><kbd>Espacio</kbd></td><td>Freno de mano</td></tr>
+          <tr><td class="k">Ratón</td><td>Mirar alrededor</td></tr>
+          <tr><td class="k">Botón izquierdo</td><td>Disparar la pistola o el subfusil por la ventanilla</td></tr>
+          <tr><td class="k"><kbd>E</kbd></td><td>Salir, casi parado</td></tr>
+        </table>
+      </div>
+      <div class="panel" id="panel-mando" hidden>
+        <table>
+          <tr><td class="k">Sticks</td><td>Moverse y mirar</td></tr>
+          <tr><td class="k">LT / RT</td><td>Apuntar / disparar</td></tr>
+          <tr><td class="k">X</td><td>Recargar</td></tr>
+          <tr><td class="k">LB / View</td><td>Rueda de armas / rueda de personajes</td></tr>
+          <tr><td class="k">Y</td><td>Entrar y salir de coches</td></tr>
+          <tr><td class="k">RB</td><td>Disparar desde el coche</td></tr>
+          <tr><td class="k">Cruceta ↑ / Menu</td><td>Teléfono / pausa</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="optimizacion">
+    <div class="wrap reveal">
+      <h2>Optimización</h2>
+      <p class="sub">Tres presets gráficos listos para copiar. Descarga el
+        tuyo, renómbralo a <b>GameUserSettings.ini</b> y déjalo en
+        <b>%LOCALAPPDATA%\PetitSoleil\Saved\Config\Windows\</b>.</p>
+      <div class="presets">
+        <div class="preset">
+          <h3>Rendimiento</h3><span class="res">720p · 60 FPS</span>
+          <p>Resolución dinámica y calidad baja en sombras e iluminación.
+            Para portátiles y gráficas modestas.</p>
+          <a href="https://github.com/SoyHckrcitoo/Petit-Solei/blob/main/optimization/presets/GameUserSettings-Rendimiento.ini">Descargar preset</a>
+        </div>
+        <div class="preset">
+          <h3>Equilibrado</h3><span class="res">1080p · 60 FPS</span>
+          <p>Resolución dinámica y calidad media. El punto dulce para la
+            mayoría de PCs.</p>
+          <a href="https://github.com/SoyHckrcitoo/Petit-Solei/blob/main/optimization/presets/GameUserSettings-Equilibrado.ini">Descargar preset</a>
+        </div>
+        <div class="preset">
+          <h3>Calidad</h3><span class="res">1080p nativo</span>
+          <p>Todo en alto y sin límite de FPS. Para gráficas potentes.</p>
+          <a href="https://github.com/SoyHckrcitoo/Petit-Solei/blob/main/optimization/presets/GameUserSettings-Calidad.ini">Descargar preset</a>
+        </div>
+      </div>
+      <p class="note">La auditoría completa de la build y la lista de cambios
+        de rendimiento están en
+        <a href="https://github.com/SoyHckrcitoo/Petit-Solei/tree/main/optimization">optimization/</a>
+        del repositorio.</p>
+    </div>
+  </section>
+
+  <section id="descargar">
+    <div class="wrap reveal">
+      <h2>Descargar</h2>
+      <p class="sub">Gratis, para Windows. Sin instalador raro: descomprime y
+        abre PetitSoleil.exe.</p>
+      <div class="dl">
+        <div class="col">
+          <a class="btn" href="https://github.com/SoyHckrcitoo/Petit-Solei/releases">Ir a las descargas</a>
+          <p class="note">La build completa llegará a Releases en cuanto
+            termine de empaquetarse optimizada. Hasta entonces, en el
+            repositorio están el lanzador y el manual.</p>
+        </div>
+        <div class="col">
+          <ul class="plain">
+            <li><b>Sistema:</b> Windows 10/11, 64 bits</li>
+            <li><b>Gráfica:</b> compatible con DirectX 12</li>
+            <li><b>Mando:</b> compatible, opcional</li>
+            <li><b>Ajustes:</b> se guardan en AppData\Local\PetitSoleil</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Petit Soleil, hecho por <b>SoyHckrcitoo</b></span>
+    <a href="https://youtube.com/@soyhckrcitoo">YouTube</a>
+    <a href="https://discord.gg/N5BPNCdPkS">Discord</a>
+    <a href="https://github.com/SoyHckrcitoo/Petit-Solei">GitHub</a>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.tab').forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      document.querySelectorAll('.tab').forEach(function (t) {
+        t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
+      });
+      ['pie', 'coche', 'mando'].forEach(function (name) {
+        document.getElementById('panel-' + name).hidden = name !== tab.dataset.panel;
+      });
+    });
+  });
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+</script>
+</body>
+</html>

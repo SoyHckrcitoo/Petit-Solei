@@ -1,0 +1,15 @@
+# Unreal Engine: nunca subir la build empaquetada ni archivos de depuración.
+# La build completa va como ZIP en Releases.
+*.pdb
+Manifest_DebugFiles_*.txt
+Saved/
+Intermediate/
+DerivedDataCache/
+Binaries/
+Content/Paks/
+Engine/
+*.pak
+*.ucas
+*.utoc
+*.uasset
+*.umap
