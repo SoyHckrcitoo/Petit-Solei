@@ -23,14 +23,54 @@ falta, y dan una foto clara de dónde está el peso:
 Conclusión: el juego se puede aligerar mucho sin tocar la ciudad que se ve,
 recortando lo que el jugador nunca carga y bajando el coste de lo que sí.
 
+## Auditoría del ZIP real (8,9 GB, diciembre de 2026)
+
+Se auditó el principio del `PetitSoleil_Windows.zip` real (8.889.697.710
+bytes) sin ejecutar nada: raíz `Windows/` con lanzador, `Binaries/Win64`,
+`Content/Paks` (el `.ucas` de IoStore es el grueso del juego), `Engine/` con
+`vc_redist.x64.exe` **y** `vc_redist.arm64.exe`, 3 vídeos `.mp4` de ejemplo de
+un plugin en `Content/Movies/LookAtPOI/` y el
+`PetitSoleil-Win64-Shipping.pdb` de depuración dentro del ZIP que se reparte.
+
+Lo quitable sin tocar el interior del pak y sin riesgo de arranque: el
+`.pdb` y SlateDebug, el `vc_redist.arm64.exe` (otra arquitectura, ~25 MB),
+los `Manifest_*.txt` (~0,12 MB en el ZIP) y los vídeos de ejemplo. Ahorro
+seguro estimado: **entre el 0,5 % y el 3 %** de los 8,89 GB. Recomprimir
+apenas ganaría más: el `.ucas` ya va comprimido con IoStore/Oodle. El ahorro
+grande solo sale reempaquetando desde el proyecto (ver lista de abajo).
+
+La descarga completa del ZIP a la nube de trabajo murió seis veces por
+cuota de espacio, así que el paquete optimizado partido en volúmenes para
+Releases aún no existe: la web enlaza de momento la descarga directa del
+ZIP entero. Para retomarlo hace falta liberar al menos ~3 GB de cuota solo
+para que quepa la descarga, y ~11 GB más si se quiere original + volúmenes
+a la vez (o procesar en streaming borrando el original tras verificar).
+
 ## Ya hecho en este repositorio
 
-- **Presets gráficos** en [`presets/`](presets/): Rendimiento (720p),
-  Equilibrado (1080p con resolución dinámica) y Calidad (1080p nativo).
-  Se copian como `GameUserSettings.ini` en
-  `%LOCALAPPDATA%\PetitSoleil\Saved\Config\Windows\`.
+- **Presets gráficos v2** en [`presets/`](presets/): Extremo (720p, todo al
+  mínimo, límite 30 FPS, sin Lumen), Rendimiento (720p, resolución dinámica,
+  sin Lumen), Equilibrado (1080p con resolución dinámica y Lumen por
+  software) y Calidad (1080p nativo). Además de resolución y
+  `[ScalabilityGroups]`, llevan bloque `[SystemSettings]` con cvars de UE5
+  seguras y reversibles: suelo/techo de resolución dinámica
+  (`r.DynamicRes.*`), Lumen (`r.Lumen.DiffuseIndirect.Allow`,
+  `r.Lumen.Reflections.Allow`, `r.Lumen.HardwareRayTracing`), sombras
+  virtuales (`r.Shadow.Virtual.MaxPhysicalPages`, `r.Shadow.DistanceScale`),
+  distancia de vista (`r.ViewDistanceScale`), Nanite
+  (`r.Nanite.MaxPixelsPerEdge`), pool de texturas limitado a la VRAM real
+  (`r.Streaming.PoolSize`, `r.Streaming.LimitPoolSizeToVRAM`) y postproceso
+  (motion blur, bloom, niebla volumétrica). Se copian como
+  `GameUserSettings.ini` en `%LOCALAPPDATA%\PetitSoleil\Saved\Config\Windows\`;
+  el bloque `[SystemSettings]` se aplica seguro copiándolo también a un
+  `Engine.ini` en la misma carpeta. Para revertir: borrar ambos archivos.
+  Sin medir en el juego no se prometen FPS: debería ir más suave, y se
+  comprueba con la misma ruta antes/después (`stat fps`, `stat unit`).
+- **Pack descargable** [`PetitSoleil-Optimizacion.zip`](PetitSoleil-Optimizacion.zip):
+  los 4 presets, sus 4 `Engine-*.ini` listos para copiar y `LEEME.txt` con
+  qué preset elegir según PC, dónde copiarlo y cómo revertir. Sin scripts.
 - **`.gitignore`** para que la build empaquetada, los `.pak` y los `.pdb` no
-  vuelvan a subir como archivos sueltos: la descarga va en Releases.
+  vuelvan a subir como archivos sueltos: la descarga va en Releases o Drive.
 
 ## A aplicar en el proyecto de Unreal antes de empaquetar
 

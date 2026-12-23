@@ -1,0 +1,53 @@
+PETIT SOLEIL - PACK DE OPTIMIZACION (presets graficos v2)
+==========================================================
+
+Que preset elegir segun tu PC
+-----------------------------
+- Extremo:     PC muy flojo o grafica integrada. 720p, todo al minimo,
+               resolucion dinamica agresiva y limite de 30 FPS. Se vera
+               mas borroso, pero deberia ser jugable.
+- Rendimiento: portatil o grafica modesta. 720p con resolucion dinamica
+               y calidad baja, buscando acercarse a 60 FPS.
+- Equilibrado: la mayoria de PCs con DirectX 12. 1080p con resolucion
+               dinamica, calidad media y Lumen por software.
+- Calidad:     grafica potente. 1080p nativo, todo en alto, sin limite
+               de FPS. No recorta nada.
+
+Ningun preset promete FPS concretos: depende de tu PC. Deberia ir mas
+suave que sin preset; para comprobarlo, haz la misma ruta (por ejemplo
+playa -> centro en coche) antes y despues y compara.
+
+Como instalarlo (1 minuto, con el juego cerrado)
+------------------------------------------------
+1. Abre el Explorador de Windows y pega esta ruta en la barra de arriba:
+   %LOCALAPPDATA%\PetitSoleil\Saved\Config\Windows\
+   Si la carpeta no existe, abre el juego una vez, cierralo y vuelve.
+2. Copia el preset que quieras (por ejemplo GameUserSettings-Extremo.ini)
+   en esa carpeta y renombralo a:  GameUserSettings.ini
+3. Recomendado: copia tambien el Engine del mismo preset
+   (por ejemplo Engine-Extremo.ini) en la misma carpeta y renombralo a:
+   Engine.ini
+   Ese archivo lleva los ajustes finos de Unreal (Lumen, sombras,
+   texturas) que GameUserSettings.ini por si solo no siempre aplica.
+4. Abre el juego. Si cambias ajustes graficos dentro del juego, puede
+   que sobrescriba GameUserSettings.ini: vuelve a copiar el preset si
+   quieres recuperar estos valores.
+
+Como revertir
+-------------
+Borra GameUserSettings.ini y Engine.ini de esa carpeta (con el juego
+cerrado) y Petit Soleil vuelve a sus ajustes por defecto. No se toca
+ningun archivo del juego ni tu partida guardada.
+
+Que lleva cada preset por dentro
+--------------------------------
+Ademas de la resolucion y la calidad general, los presets v2 ajustan
+variables de Unreal Engine 5: resolucion dinamica con suelo y techo,
+Lumen encendido/apagado y por software, paginas y distancia de las
+sombras virtuales, distancia de vista, grosor de Nanite, pool de
+texturas limitado a tu VRAM real y postproceso (motion blur, bloom,
+niebla volumetrica). Cada archivo lleva comentarios en espanol
+explicando cada bloque, por si quieres tocar un valor a mano.
+
+Web del juego: https://soyhckrcitoo.github.io/Petit-Solei/
+Discord: https://discord.gg/N5BPNCdPkS
