@@ -12,11 +12,13 @@ Hecho por [SoyHckrcitoo](https://youtube.com/@soyhckrcitoo).
 
 ## Descargar el juego
 
-**[Descargar Petit Soleil para Windows (8,9 GB)](https://drive.google.com/file/d/1ljU3n2kN8N5I0-sTKz5RquvHH-lu4L6L/view?usp=sharing)**
+**[Instalar Petit Soleil con un clic](https://github.com/SoyHckrcitoo/Petit-Solei/raw/main/PetitSoleil-Instalador.exe)**
 
-Descomprime la carpeta entera y abre `PetitSoleil.exe`. Este repositorio guarda
-además el lanzador, el manual, los manifiestos, la web y los presets gráficos
-de `optimization/presets/`.
+Descarga el instalador, ábrelo y pulsa «Instalar con un clic»: baja el juego
+(8,9 GB), lo descomprime, crea el acceso directo y aplica tu preset gráfico.
+Si Windows avisa por no estar firmado, «Más información» → «Ejecutar de todas
+formas». ZIP a mano:
+[descarga directa](https://drive.google.com/file/d/1ljU3n2kN8N5I0-sTKz5RquvHH-lu4L6L/view?usp=sharing).
 
 ## Requisitos
 
