@@ -10,18 +10,13 @@ Hecho por [SoyHckrcitoo](https://youtube.com/@soyhckrcitoo).
 **Web:** https://soyhckrcitoo.github.io/Petit-Solei/
 **Discord:** https://discord.gg/N5BPNCdPkS
 
-## Estado de la descarga
+## Descargar el juego
 
-Este repositorio guarda de momento el lanzador (`PetitSoleil.exe`), el manual
-(`README.txt`) y los manifiestos de la build de Windows. **Todavía no contiene
-el juego completo**: faltan `PetitSoleil/Binaries/`, `PetitSoleil/Content/Paks/`
-y la carpeta `Engine/` de la build empaquetada, así que el `.exe` solo no puede
-arrancar el juego.
+**[Descargar Petit Soleil para Windows (8,9 GB)](https://drive.google.com/file/d/1ljU3n2kN8N5I0-sTKz5RquvHH-lu4L6L/view?usp=sharing)**
 
-La build completa se publicará como ZIP en
-[Releases](https://github.com/SoyHckrcitoo/Petit-Solei/releases), no como
-archivos sueltos en el repositorio. En cuanto esté subida, el botón de descarga
-de la web apuntará directamente a ella.
+Descomprime la carpeta entera y abre `PetitSoleil.exe`. Este repositorio guarda
+además el lanzador, el manual, los manifiestos, la web y los presets gráficos
+de `optimization/presets/`.
 
 ## Requisitos
 
