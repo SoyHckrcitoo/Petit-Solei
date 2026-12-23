@@ -87,6 +87,14 @@
   footer .wrap{display:flex;gap:22px;flex-wrap:wrap;align-items:center}
   footer a{font-weight:700;color:var(--ink);text-decoration:none}
   footer a:hover{color:var(--sun)}
+  .hero-img{margin-top:44px;border:1.5px solid var(--ink);border-radius:14px;overflow:hidden}
+  .hero-img img{display:block;width:100%;height:auto}
+  .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .gallery figure{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fffdf8}
+  .gallery img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+  .gallery figcaption{padding:10px 14px;font-size:14.5px;color:var(--muted)}
+  .gallery .wide{grid-column:1/-1}
+  .gallery .wide img{aspect-ratio:16/9}
   .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
   .reveal.in{opacity:1;transform:none}
   @media (prefers-reduced-motion:reduce){
@@ -101,6 +109,7 @@
     <nav>
       <a class="brand" href="#">PETIT <span>SOLEIL</span></a>
       <a class="link" href="#ciudad">La ciudad</a>
+      <a class="link" href="#galeria">Galería</a>
       <a class="link" href="#controles">Controles</a>
       <a class="link" href="#optimizacion">Optimización</a>
       <div class="spacer"></div>
@@ -128,6 +137,7 @@
       <p class="note">La build completa se está preparando para publicarla en
         Releases. En GitHub ya están el lanzador, el manual, los presets
         gráficos y esta web.</p>
+      <div class="hero-img"><img src="img/keyart.jpg" alt="Los dos protagonistas de Petit Soleil frente a la playa al atardecer, con un coche clásico y neones" width="1280" height="720"></div>
       <div class="facts">
         <div class="fact"><b>2</b><span>personajes jugables</span></div>
         <div class="fact"><b>48 min</b><span>día y noche completos</span></div>
@@ -161,6 +171,22 @@
         <div class="cell"><span class="num">06</span><h3>Día y noche</h3>
           <p>Un ciclo entero dura 48 minutos. Con F7 saltas entre día, noche
           y amanecer cuando quieras.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="galeria">
+    <div class="wrap reveal">
+      <h2>Galería</h2>
+      <p class="sub">Imágenes del propio juego, tal cual salen en Petit Soleil.</p>
+      <div class="gallery">
+        <figure class="wide"><img src="img/ciudad.jpg" alt="El centro de la ciudad al atardecer reflejado en el agua" loading="lazy" width="1280" height="720"><figcaption>El centro, al caer el sol</figcaption></figure>
+        <figure><img src="img/playa.jpg" alt="La playa de Petit Soleil a la hora dorada" loading="lazy" width="640" height="640"><figcaption>La playa</figcaption></figure>
+        <figure><img src="img/coches-noche.jpg" alt="Coches de noche en la ciudad" loading="lazy" width="640" height="640"><figcaption>Coches de noche</figcaption></figure>
+        <figure><img src="img/marina.jpg" alt="El puerto deportivo al mediodía" loading="lazy" width="640" height="640"><figcaption>La marina</figcaption></figure>
+        <figure><img src="img/plaza.jpg" alt="Una plaza al anochecer" loading="lazy" width="640" height="640"><figcaption>La plaza</figcaption></figure>
+        <figure><img src="img/club.jpg" alt="La cola de un club de noche" loading="lazy" width="640" height="640"><figcaption>El club</figcaption></figure>
+        <figure><img src="img/parque.jpg" alt="Un parque por la mañana" loading="lazy" width="640" height="640"><figcaption>El parque</figcaption></figure>
       </div>
     </div>
   </section>
